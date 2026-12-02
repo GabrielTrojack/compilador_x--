@@ -17,7 +17,6 @@
 
     AS* raiz = NULL;
 
-    /* Cria o no de uma operacao e calcula o atributo sintetizado tipo */
     AS* criaOperacao(char *operador, AS* esquerda, AS* direita) {
         AS* no = criaAS("op", operador, 0);
         insereFilhoAS(no, esquerda);
@@ -26,7 +25,6 @@
         return no;
     }
 
-    /* Declara um item da lista (x ou x = expressao) com o tipo herdado da declaracao */
     void declaraItem(AS* item, char *tipoHerdado) {
         item->tipo = tipoHerdado;
         if (item->filhos != NULL) {   /* tem inicializacao */
@@ -94,7 +92,6 @@ bloco:
     ABRE_CHAVES comandos FECHA_CHAVES   { $$ = $2; }
     ;
 
-/* Declaracao: o tipo e HERDADO por cada item da lista ($<str>0 = tipo) */
 declaracao:
     tipo lista_ids      { $$ = $2; $$->tipo = $1; }
     ;
@@ -124,7 +121,6 @@ atribuicao:
           $$ = criaAS("atribuicao", NULL, 0); insereFilhoAS($$, id); insereFilhoAS($$, $3); }
     ;
 
-/* Expressoes: o tipo e SINTETIZADO a partir dos operandos */
 expressao:
     expressao SOMA expressao                { $$ = criaOperacao("+", $1, $3); }
     | expressao SUBTRACAO expressao         { $$ = criaOperacao("-", $1, $3); }

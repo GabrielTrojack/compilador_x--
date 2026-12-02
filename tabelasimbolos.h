@@ -3,8 +3,8 @@
 
 typedef struct Simbolo {
     char *nome;
-    char *categoria;              /* "-" até o sintático preencher */
-    char *tipo;                   /* "-" até o sintático preencher */
+    char *categoria;              /* - até o sintático preencher */
+    char *tipo;                   /* - até o sintático preencher */
     int linhaPrimeiraOcorrencia;
     int ocorrencias;
     struct Simbolo *prox;

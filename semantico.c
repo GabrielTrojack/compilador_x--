@@ -3,13 +3,13 @@
 #include "semantico.h"
 #include "tabelasimbolos.h"
 
-extern int linha;   /* linha atual, mantida pelo analisador lexico */
+extern int linha;   /* linha atual*/
 
 static int ehNumerico(char *tipo) {
     return strcmp(tipo, "tni") == 0 || strcmp(tipo, "elboud") == 0;
 }
 
-/* "erro" e aceito em tudo para nao repetir um erro que ja foi mostrado */
+/* "erro" true para nao repetir erro */
 static int tiposCompativeis(char *destino, char *origem) {
     if (strcmp(destino, "erro") == 0 || strcmp(origem, "erro") == 0) return 1;
     if (strcmp(destino, origem) == 0) return 1;
@@ -19,7 +19,7 @@ static int tiposCompativeis(char *destino, char *origem) {
 void declaraVariavel(char *nome, char *tipo) {
     Simbolo *simbolo = buscaSimbolo(nome);
 
-    /* tipo "-" = o lexico viu o nome, mas ele ainda nao foi declarado */
+    /* tipo "-" = ainda nao foi declarado */
     if (simbolo != NULL && strcmp(simbolo->tipo, "-") != 0) {
         printf("ERRO SEMANTICO: Variavel '%s' ja foi declarada linha %d\n", nome, linha);
         return;
