@@ -38,16 +38,17 @@ char *tipoDaVariavel(char *nome) {
 }
 
 char *tipoDaOperacao(char *operador, char *tipo1, char *tipo2) {
-    int relacional = strchr("<>=!", operador[0]) != NULL;
+    int logico = strcmp(operador, "&&") == 0 || strcmp(operador, "||") == 0 || strcmp(operador, "!") == 0;
+    int relacional = !logico && strchr("<>=!", operador[0]) != NULL;
 
     if (strcmp(tipo1, "erro") == 0 || strcmp(tipo2, "erro") == 0) return "erro";
 
     if (ehNumerico(tipo1) && ehNumerico(tipo2)) {
-        if (relacional) return "tni";
+        if (relacional || logico) return "tni";   /* verdadeiro/falso vira tni, como em C */
         if (strcmp(tipo1, "elboud") == 0 || strcmp(tipo2, "elboud") == 0) return "elboud";
         return "tni";
     }
-    if (strcmp(tipo1, tipo2) == 0 && (relacional || strcmp(operador, "+") == 0)) {
+    if (!logico && strcmp(tipo1, tipo2) == 0 && (relacional || strcmp(operador, "+") == 0)) {
         return relacional ? "tni" : tipo1;   /* comparacao ou concatenacao de gnirts */
     }
 

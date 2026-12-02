@@ -23,6 +23,15 @@ STRING \"[^"\n]*\"
 
 "\n" {linha++;}
 
+ /* Comentarios (ignorados; conta as quebras de linha do comentario de bloco) */
+"//".* {}
+
+"/*"([^*]|"*"+[^*/])*"*"+"/" {
+    for (int i = 0; yytext[i] != '\0'; i++) {
+        if (yytext[i] == '\n') linha++;
+    }
+}
+
 {INTEIRO} {insere(strdup(yytext), "INTEIRO"); yylval.str = strdup(yytext); return INTEIRO;}
 
 {REAL} {insere(strdup(yytext), "REAL"); yylval.str = strdup(yytext); return REAL;}
@@ -43,6 +52,14 @@ STRING \"[^"\n]*\"
 
  /* Operadores */
 
+"&&" {insere(strdup(yytext), "E_LOGICO"); return E_LOGICO;}
+
+"||" {insere(strdup(yytext), "OU_LOGICO"); return OU_LOGICO;}
+
+"<<" {insere(strdup(yytext), "SAIDA"); return SAIDA;}
+
+">>" {insere(strdup(yytext), "ENTRADA"); return ENTRADA;}
+
 "+" {insere(strdup(yytext), "SOMA"); return SOMA;}
 
 "-" {insere(strdup(yytext), "SUBTRACAO"); return SUBTRACAO;}
@@ -56,6 +73,8 @@ STRING \"[^"\n]*\"
 "=" {insere(strdup(yytext), "ATRIBUICAO"); return ATRIBUICAO;}
 
 ">"|"<"|"=="|">="|"<="|"!=" {insere(strdup(yytext), "RELACIONAL"); yylval.str = strdup(yytext); return RELACIONAL;}
+
+"!" {insere(strdup(yytext), "NEGACAO"); return NEGACAO;}
 
  /* Separadores */
 [ \t\r] {}
@@ -71,6 +90,8 @@ STRING \"[^"\n]*\"
 ";" {insere(strdup(yytext), "PONTO_VIRGULA"); return PONTO_VIRGULA;}
 
 "," {insere(strdup(yytext), "VIRGULA"); return VIRGULA;}
+
+"#" {insere(strdup(yytext), "CERQUILHA"); return CERQUILHA;}
 
 
  /* Erros Léxicos */

@@ -1,3 +1,6 @@
+#edulcni "maertsoi"
+
+// fonte2.txt - programa com erros lexicos, sintaticos e semanticos
 tni niam {
     tni x1 = 10;
     gnirts a1 = "aa";
@@ -6,6 +9,7 @@ tni niam {
 
     x1 = x1 + ;
     x1 = * 3;
+    nic >> 10;
 
     x1 = a1;
     total = 5;
@@ -14,4 +18,6 @@ tni niam {
     fi (x1 >= 10){
         x1 = x1 - 6;
     }
+
+    nruter 0;
 }
