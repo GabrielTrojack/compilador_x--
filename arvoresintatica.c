@@ -13,6 +13,7 @@ AS* criaAS(char *comando, char *valorString, int valorInt) {
     novo->comando = comando;
     novo->valorString = valorString;
     novo->valorInt = valorInt;
+    novo->tipo = NULL;
     novo->filhos = NULL;
     novo->qntdFilhos = 0;
 
@@ -112,6 +113,8 @@ void imprimeAS(AS* atual, FilhosNoAnterior **niveisAnteriores, FILE *out) {
     if (atual->comando != NULL) {
         if (niveisAnteriores!=NULL && *niveisAnteriores!=NULL) fputs("|--", out);
         fputs(atual->comando, out);
+        if (atual->valorString != NULL) fprintf(out, " (%s)", atual->valorString);
+        if (atual->tipo != NULL) fprintf(out, " : %s", atual->tipo);
     } 
 
     fputc('\n', out);
@@ -145,49 +148,4 @@ void freeArvore(AS* atual) {
 
     freeFilhos(atual->filhos);
     free(atual);
-}
-
-void debugTest() {
-    AS *programa = criaAS("programa", NULL, 0);
-
-    AS *exp1 = criaAS("exp", NULL, 0);
-    AS *tipo1 = criaAS("tipo", NULL, 0);
-    AS *id1 = criaAS("id", NULL, 0);
-    AS *attr1 = criaAS("attr", NULL, 0);
-
-    AS *exp3 = criaAS("exp", NULL, 0);
-    AS *tipo3 = criaAS("tipo", NULL, 0);
-    AS *id3 = criaAS("id", NULL, 0);
-    AS *attr3 = criaAS("attr", NULL, 0);
-    AS *id4 = criaAS("id", NULL, 0);
-
-    AS *exp2 = criaAS("exp", NULL, 0);
-    AS *tipo2 = criaAS("tipo", NULL, 0);
-    AS *id5 = criaAS("id", NULL, 0);
-    AS *attr2 = criaAS("attr", NULL, 0);
-    AS *id6 = criaAS("id", NULL, 0);
-
-    insereFilhoAS(programa, exp1);
-    insereFilhoAS(exp1, tipo1);
-    insereFilhoAS(exp1, id1);
-    insereFilhoAS(exp1, attr1);
-    insereFilhoAS(exp1, exp3);
-
-    insereFilhoAS(exp3, tipo3);
-    insereFilhoAS(exp3, id3);
-    insereFilhoAS(exp3, attr3);
-    insereFilhoAS(exp3, id4);
-
-    insereFilhoAS(programa, exp2);
-    insereFilhoAS(exp2, tipo2);
-    insereFilhoAS(exp2, id5);
-    insereFilhoAS(exp2, attr2);
-    insereFilhoAS(exp2, id6);
-
-    FILE *out = fopen("arvore.txt", "w");
-    FilhosNoAnterior *niveisAnteriores = NULL;
-    imprimeAS(programa, &niveisAnteriores, out);
-    fclose(out);
-
-    freeArvore(programa);
 }

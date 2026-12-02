@@ -1,11 +1,17 @@
 tni niam {
-    tni 1x1 = 10;
-    gnirts a1 = "aa;
+    tni x1 = 10;
+    gnirts a1 = "aa";
     elboud valor2 = 12.34.1;
+    tni idade = 20 @;
 
-    1x1 = 1x1 + 5;
+    x1 = x1 + ;
+    x1 = * 3;
 
-    fi (1x1 @ 10){
-        1x1 = 1x1 - 6;
+    x1 = a1;
+    total = 5;
+    tni x1 = 3;
+
+    fi (x1 >= 10){
+        x1 = x1 - 6;
     }
 }

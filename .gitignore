@@ -1,6 +1,11 @@
-./a.exe
-./a.out
-./arvore.txt
-./syntax.tab.c
-./syntax.tab.h
-./lex.yy.c
+# arquivos gerados pelo build
+a.exe
+a.out
+compilador
+compilador.exe
+lex.yy.c
+syntax.tab.c
+syntax.tab.h
+
+# saida gerada ao executar
+arvore.txt

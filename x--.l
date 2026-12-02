@@ -23,9 +23,9 @@ STRING \"[^"\n]*\"
 
 "\n" {linha++;}
 
-{INTEIRO} {insere(strdup(yytext), "INTEIRO"); return INTEIRO;}
+{INTEIRO} {insere(strdup(yytext), "INTEIRO"); yylval.str = strdup(yytext); return INTEIRO;}
 
-{REAL} {insere(strdup(yytext), "REAL");return REAL;}
+{REAL} {insere(strdup(yytext), "REAL"); yylval.str = strdup(yytext); return REAL;}
 
 {ID} {
     int token = buscaReservada(yytext);
@@ -35,10 +35,11 @@ STRING \"[^"\n]*\"
     }
     insereSimbolo(yytext, linha);
     insere(strdup(yytext), "IDENTIFICADOR");
+    yylval.str = strdup(yytext);
     return IDENTIFICADOR;
 }
 
-{STRING} {insere(strdup(yytext), "STRING");return STRING;}
+{STRING} {insere(strdup(yytext), "STRING"); yylval.str = strdup(yytext); return STRING;}
 
  /* Operadores */
 
@@ -54,14 +55,14 @@ STRING \"[^"\n]*\"
 
 "=" {insere(strdup(yytext), "ATRIBUICAO"); return ATRIBUICAO;}
 
-">"|"<"|"=="|">="|"<="|"!=" {insere(strdup(yytext), "RELACIONAL"); return RELACIONAL;}
+">"|"<"|"=="|">="|"<="|"!=" {insere(strdup(yytext), "RELACIONAL"); yylval.str = strdup(yytext); return RELACIONAL;}
 
  /* Separadores */
-" " {}
+[ \t\r] {}
 
 "(" {insere(strdup(yytext), "ABRE_PARENTESES"); return ABRE_PARENTESES;}
 
-")" {insere(strdup(yytext), "FECHA_PARENTESES"); return FECHA_CHAVES;}
+")" {insere(strdup(yytext), "FECHA_PARENTESES"); return FECHA_PARENTESES;}
 
 "{" {insere(strdup(yytext), "ABRE_CHAVES"); return ABRE_CHAVES;}
 
@@ -69,10 +70,14 @@ STRING \"[^"\n]*\"
 
 ";" {insere(strdup(yytext), "PONTO_VIRGULA"); return PONTO_VIRGULA;}
 
+"," {insere(strdup(yytext), "VIRGULA"); return VIRGULA;}
+
 
  /* Erros Léxicos */
 {DIGITO}+"."{DIGITO}+"."{DIGITO}+ {
     printf("ERRO LEXICO: Numero mal formado (%s) linha %d\n",yytext, linha);
+    yylval.str = strdup(yytext);
+    return REAL;
 }
 
 {DIGITO}+({DIGITO}|{LETRA})+ {

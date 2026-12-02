@@ -1,11 +1,20 @@
 tni niam {
-    tni x1 = 10;
+    tni x1 = 10, contador;
     gnirts a1 = "aa";
     elboud valor2 = 12.34;
 
     x1 = x1 + 5;
+    contador = 0;
+    a1 = a1 + "bb";
 
     fi (x1 >= 10){
         x1 = x1 - 6;
+    } esle {
+        x1 = 0;
+    }
+
+    elihw (contador < 3){
+        valor2 = valor2 * 2;
+        contador = contador + 1;
     }
 }
