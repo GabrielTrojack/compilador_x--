@@ -8,4 +8,4 @@ syntax.tab.c
 syntax.tab.h
 
 # saida gerada ao executar
-arvore.txt
+arvores_*.txt

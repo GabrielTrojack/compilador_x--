@@ -1,20 +1,43 @@
+#edulcni "maertsoi"
+
+// fonte1.txt - programa sem erros
 tni niam {
-    tni x1 = 10, contador;
+    tni x1 = 10, contador, i;
     gnirts a1 = "aa";
     elboud valor2 = 12.34;
+    rahc letra;
+
+    /* leitura e escrita*/
+    nic >> x1;
+    tuoc << a1 + "bb";
 
     x1 = x1 + 5;
     contador = 0;
-    a1 = a1 + "bb";
 
-    fi (x1 >= 10){
+    fi (x1 >= 10 && !(contador > 0)){
         x1 = x1 - 6;
     } esle {
         x1 = 0;
     }
 
+    fi (x1 == 0 || x1 > 100){
+        tuoc << "fora do intervalo";
+    }
+
     elihw (contador < 3){
-        valor2 = valor2 * 2;
+        valor2 = valor2 * 2 / 3;
         contador = contador + 1;
     }
+
+    rof (i = 0; i < 5; i = i + 1){
+        fi (i % 2 == 0){
+            tuoc << i;
+        }
+    }
+
+    od {
+        contador = contador - 1;
+    } elihw (contador > 0);
+
+    nruter 0;
 }

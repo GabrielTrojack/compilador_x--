@@ -53,23 +53,34 @@
 %token SOMA SUBTRACAO MULTIPLICACAO DIVISAO RESTO
 %token ATRIBUICAO
 %token <str> RELACIONAL
+%token E_LOGICO OU_LOGICO NEGACAO
+%token SAIDA ENTRADA
 
 /* Separadores */
-%token ABRE_PARENTESES FECHA_PARENTESES ABRE_CHAVES FECHA_CHAVES PONTO_VIRGULA VIRGULA
+%token ABRE_PARENTESES FECHA_PARENTESES ABRE_CHAVES FECHA_CHAVES PONTO_VIRGULA VIRGULA CERQUILHA
 
 %type <str> tipo
-%type <no> comandos comando bloco declaracao lista_ids item atribuicao expressao
+%type <no> bibliotecas comandos comando bloco declaracao lista_ids item atribuicao expressao
 
 /* Precedencia (da menor para a maior) */
+%left OU_LOGICO
+%left E_LOGICO
 %left RELACIONAL
 %left SOMA SUBTRACAO
 %left MULTIPLICACAO DIVISAO RESTO
+%right NEGACAO
 
 %%
 
 programa:
-    TNI NIAM ABRE_CHAVES comandos FECHA_CHAVES
-        { raiz = criaAS("programa", NULL, 0); insereFilhoAS(raiz, $4); }
+    bibliotecas TNI NIAM ABRE_CHAVES comandos FECHA_CHAVES
+        { raiz = criaAS("programa", NULL, 0); insereFilhoAS(raiz, $1); insereFilhoAS(raiz, $5); }
+    ;
+
+/* Inclusao de bibliotecas: #edulcni "maertsoi" */
+bibliotecas:
+    /* vazio */                                 { $$ = criaAS("bibliotecas", NULL, 0); }
+    | bibliotecas CERQUILHA EDULCNI STRING      { $$ = $1; insereFilhoAS($$, criaAS("edulcni", $4, 0)); }
     ;
 
 comandos:
@@ -87,6 +98,18 @@ comando:
           AS* senao = criaAS("esle", NULL, 0); insereFilhoAS(senao, $7); insereFilhoAS($$, senao); }
     | ELIHW ABRE_PARENTESES expressao FECHA_PARENTESES bloco
         { $$ = criaAS("elihw", NULL, 0); insereFilhoAS($$, $3); insereFilhoAS($$, $5); }
+    | OD bloco ELIHW ABRE_PARENTESES expressao FECHA_PARENTESES PONTO_VIRGULA
+        { $$ = criaAS("od", NULL, 0); insereFilhoAS($$, $2); insereFilhoAS($$, $5); }
+    | ROF ABRE_PARENTESES atribuicao PONTO_VIRGULA expressao PONTO_VIRGULA atribuicao FECHA_PARENTESES bloco
+        { $$ = criaAS("rof", NULL, 0); insereFilhoAS($$, $3); insereFilhoAS($$, $5);
+          insereFilhoAS($$, $7); insereFilhoAS($$, $9); }
+    | TUOC SAIDA expressao PONTO_VIRGULA
+        { $$ = criaAS("tuoc", NULL, 0); insereFilhoAS($$, $3); }
+    | NIC ENTRADA IDENTIFICADOR PONTO_VIRGULA
+        { $$ = criaAS("nic", NULL, 0);
+          AS* id = criaAS("id", $3, 0); id->tipo = tipoDaVariavel($3); insereFilhoAS($$, id); }
+    | NRUTER expressao PONTO_VIRGULA
+        { $$ = criaAS("nruter", NULL, 0); insereFilhoAS($$, $2); }
     | error PONTO_VIRGULA           { yyerrok; $$ = NULL; }   /* pula o comando com erro */
     ;
 
@@ -132,6 +155,10 @@ expressao:
     | expressao DIVISAO expressao           { $$ = criaOperacao("/", $1, $3); }
     | expressao RESTO expressao             { $$ = criaOperacao("%", $1, $3); }
     | expressao RELACIONAL expressao        { $$ = criaOperacao($2, $1, $3); }
+    | expressao E_LOGICO expressao          { $$ = criaOperacao("&&", $1, $3); }
+    | expressao OU_LOGICO expressao         { $$ = criaOperacao("||", $1, $3); }
+    | NEGACAO expressao
+        { $$ = criaAS("op", "!", 0); insereFilhoAS($$, $2); $$->tipo = tipoDaOperacao("!", $2->tipo, $2->tipo); }
     | ABRE_PARENTESES expressao FECHA_PARENTESES    { $$ = $2; }
     | IDENTIFICADOR     { $$ = criaAS("id", $1, 0); $$->tipo = tipoDaVariavel($1); }
     | INTEIRO           { $$ = criaAS("num", $1, 0); $$->tipo = "tni"; }
@@ -167,11 +194,13 @@ int main(void) {
     printf("\n===== PALAVRAS RESERVADAS =====\n");
     imprimeReservadas();
 
-    FILE *out = fopen("arvore.txt", "w");
+    char nomeArvore[120];
+    sprintf(nomeArvore, "arvores_%s", nome);   /* ex.: fonte1.txt -> arvores_fonte1.txt */
+    FILE *out = fopen(nomeArvore, "w");
     FilhosNoAnterior *niveisAnteriores = NULL;
     imprimeAS(raiz, &niveisAnteriores, out);
     fclose(out);
-    printf("\nArvore sintatica salva em arvore.txt\n");
+    printf("\nArvore sintatica salva em %s\n", nomeArvore);
 
     return 0;
 }
