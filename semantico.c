@@ -19,7 +19,7 @@ static int tiposCompativeis(char *destino, char *origem) {
 void declaraVariavel(char *nome, char *tipo) {
     Simbolo *simbolo = buscaSimbolo(nome);
 
-    /* tipo "-" = ainda nao foi declarado */
+    /* tipo - = ainda nao foi declarado */
     if (simbolo != NULL && strcmp(simbolo->tipo, "-") != 0) {
         printf("ERRO SEMANTICO: Variavel '%s' ja foi declarada linha %d\n", nome, linha);
         return;

@@ -1,6 +1,5 @@
 #edulcni "maertsoi"
 
-// fonte1.txt - programa sem erros
 tni niam {
     tni x1 = 10, contador, i;
     gnirts a1 = "aa";

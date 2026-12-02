@@ -23,7 +23,7 @@ STRING \"[^"\n]*\"
 
 "\n" {linha++;}
 
- /* Comentarios (ignorados; conta as quebras de linha do comentario de bloco) */
+ /* Comentarios*/
 "//".* {}
 
 "/*"([^*]|"*"+[^*/])*"*"+"/" {
